@@ -2,6 +2,14 @@
 
 A Slovak-language PHP and MariaDB catalogue of Olympic athletes and results. Browse, filter and sort results or open an athlete’s profile. Local accounts use passwords and time-based one-time codes. Editors can load athletes, results and Games from CSV.
 
+## Screenshots
+
+The catalogue and athlete profile use fictional demo entries.
+
+![Olympic results with year and sport filters](docs/screenshots/athletes.jpg)
+
+![Profile and Olympic results for a fictional athlete](docs/screenshots/athlete-detail.jpg)
+
 ## Run locally
 
 ```sh
