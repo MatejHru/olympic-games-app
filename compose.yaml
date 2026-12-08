@@ -1,0 +1,38 @@
+name: review-olympics
+
+services:
+  app:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: olympics
+      DB_USER: olympics
+      DB_PASSWORD: ${OLYMPICS_DB_PASSWORD:-olympics-local}
+      OLYMPICS_EDITORS: ${OLYMPICS_EDITORS:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${OLYMPICS_PORT:-8103}:80"
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: olympics
+      MARIADB_USER: olympics
+      MARIADB_PASSWORD: ${OLYMPICS_DB_PASSWORD:-olympics-local}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - olympics-data:/var/lib/mysql
+      - ./db/oh_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
+
+volumes:
+  olympics-data:

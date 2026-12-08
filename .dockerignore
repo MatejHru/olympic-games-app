@@ -1,0 +1,5 @@
+.git
+.env*
+**/vendor
+**/client_secret*.json
+**/*withData.sql
