@@ -1,0 +1,19 @@
+{
+        "require": {
+            "robthree/twofactorauth": "^3.0",
+            "google/apiclient": "^2.19",
+            "bacon/bacon-qr-code": "^3.0"
+        },
+    "config": {
+        "platform": { "php": "8.4.0" },
+        "sort-packages": true
+    },
+    "scripts": {
+            "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+        },
+        "extra": {
+            "google/apiclient-services": [
+                    "Oauth2"
+            ]
+        }
+}

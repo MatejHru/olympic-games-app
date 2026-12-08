@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+vendor/
+client_secret*.json
+*withData.sql
